@@ -11,9 +11,7 @@ on:
 jobs:
   trigger-notes:
     # Only run on PR comments (not issue comments) matching /notes TICKET-ID
-    if: |
-      github.event.issue.pull_request != null &&
-      startsWith(github.event.comment.body, '/notes ')
+    if: ${{ github.event.issue.pull_request != null && startsWith(github.event.comment.body, '/notes ') }}
     runs-on: ubuntu-latest
     steps:
       - name: Extract ticket ID
