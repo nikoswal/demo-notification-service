@@ -43,9 +43,10 @@ jobs:
         env:
           JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
           JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
-          JIRA_API_VERSION: "2"
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_VERSION: "3"
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
-          GITHUB_ORG: "8x8"
+          GITHUB_ORG: "nikoswal"
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           NOTES=$(python main.py ${{ steps.extract.outputs.ticket_id }} --quiet)
