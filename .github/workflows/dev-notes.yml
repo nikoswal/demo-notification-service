@@ -39,7 +39,6 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Generate Dev Notes
-        id: generate
         env:
           JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
           JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
@@ -49,17 +48,15 @@ jobs:
           GITHUB_ORG: "nikoswal"
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          NOTES=$(python main.py ${{ steps.extract.outputs.ticket_id }} --quiet)
-          echo "NOTES<<EOF" >> $GITHUB_OUTPUT
-          echo "$NOTES" >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
+          python main.py ${{ steps.extract.outputs.ticket_id }} --quiet > /tmp/notes.md
 
       - name: Post Dev Notes as PR comment
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.GH_PAT }}
           script: |
-            const notes = `${{ steps.generate.outputs.NOTES }}`;
+            const fs = require('fs');
+            const notes = fs.readFileSync('/tmp/notes.md', 'utf8');
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
